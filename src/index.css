@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark theme with gold/amber accents - X402 Protocol Design System */
+    --background: 0 0% 4%;
+    --foreground: 40 10% 96%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 40 10% 96%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 40 10% 96%;
+
+    /* Gold/Amber primary colors */
+    --primary: 38 92% 50%;
+    --primary-foreground: 0 0% 4%;
+    
+    /* Rich brown secondary */
+    --secondary: 30 45% 25%;
+    --secondary-foreground: 40 10% 96%;
+
+    /* Muted with warm undertones */
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 5% 60%;
+
+    /* Bright accent gold */
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 10% 96%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 15%;
+    --ring: 38 92% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients for X402 */
+    --gradient-gold: linear-gradient(135deg, hsl(38 92% 50%), hsl(45 100% 51%));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 4%), hsl(0 0% 7%));
+    --gradient-radial: radial-gradient(circle at 50% 0%, hsl(38 92% 50% / 0.15), transparent 70%);
+    
+    /* Glow effects */
+    --glow-gold: 0 0 20px hsl(38 92% 50% / 0.5);
+    --glow-gold-strong: 0 0 30px hsl(38 92% 50% / 0.8);
+    
+    /* Shadows */
+    --shadow-gold: 0 4px 20px hsl(38 92% 50% / 0.3);
+    --shadow-dark: 0 4px 20px hsl(0 0% 0% / 0.5);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .border-gradient-gold {
+    border-image: linear-gradient(135deg, hsl(38 92% 50%), hsl(45 100% 51%)) 1;
+  }
+  
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+  
+  .glow-gold-strong {
+    box-shadow: var(--glow-gold-strong);
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px hsl(38 92% 50% / 0.3);
+  }
+  to {
+    box-shadow: 0 0 20px hsl(38 92% 50% / 0.8);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
